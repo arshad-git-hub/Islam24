@@ -1,35 +1,57 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans+Arabic:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playball&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap');
 
+* {
+  box-sizing: border-box;
+}
+:root {
+  --green: #0d4036;
+  --lgreen: #147a60;
+  --deep-green: #082f28;
+  --leaf: #0b765f;
+  --lleaf: #91b9a6;
+  --mint: #e8f2eb;
+  --paper: #f4f7f3;
+  --topbar-bg: #d8e9de;
+  --topbar-strip-bg: #c6dfd0;
+  --surface: #ffffff;
+  --surface-muted: #edf4ef;
+  --ink: #103b34;
+  --body: #536b61;
+  --line: #d6e4da;
+  --gold: #f4c15b;
+  --shadow: 0 0.8rem 2.2rem rgb(20 64 48 / 7%);
+}
 html {
-  min-width: 20rem;
-  background: var(--paper, #f3f7f4);
+  font-size: 62.5%;
+  min-width: 32rem;
+  background: var(--paper, #f5f8f5);
   scroll-behavior: smooth;
 }
-
 body {
   margin: 0;
-  background: var(--paper, #f3f7f4);
+  background: var(--paper);
+  color: var(--ink);
   font-family: "Poppins", sans-serif;
-  font-size: 0.875rem;
-  font-weight: 400;
+  font-size: 1.4rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-button,
-input,
-select,
-textarea {
+a {
+  color: var(--leaf);
+}
+button,input,select,textarea {
   font-family: inherit;
-}
-
-button:focus-visible,
-select:focus-visible {
-  outline: 0.1875rem solid #91c5a3;
-  outline-offset: 0.1875rem;
-}
-
+} 
 ::selection {
-  background: #c9e7d2;
-  color: #073b30;
+  background: var(--topbar-strip-bg);
+  color: var(--deep-green);
+}
+button:focus-visible,:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline: 0.3rem solid var(--lleaf);
+  outline-offset: 0.3rem;
+}
+button {
+  color: inherit;
 }

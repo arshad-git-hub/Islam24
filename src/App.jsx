@@ -16,6 +16,8 @@ import {
   prophetProfiles,
 } from "./islamicData";
 import "./App.css";
+import "./App-tab.css";
+import "./App-mobile.css";
 
 const photos = {
   mosque:
@@ -41,10 +43,11 @@ const interfaceTranslations = {
     donate: "Donate",
     backHome: "← Home",
     currentTime: "LOCAL TIME",
-    upNext: "UP NEXT",
+    upNext: "NEXT NAMAZ",
     azan: "AZAN",
     jamaah: "JAMAAH",
     sunrise: "Sunrise",
+    zawal: "Zawal",
     sunset: "Sunset",
     tahajjud: "Tahajjud",
     midnight: "Midnight",
@@ -82,6 +85,7 @@ const interfaceTranslations = {
     azan: "अज़ान",
     jamaah: "जमाअत",
     sunrise: "सूर्योदय",
+    zawal: "ज़वाल",
     sunset: "सूर्यास्त",
     tahajjud: "तहज्जुद",
     midnight: "आधी रात",
@@ -120,6 +124,7 @@ const interfaceTranslations = {
     azan: "اذان",
     jamaah: "جماعت",
     sunrise: "طلوع آفتاب",
+    zawal: "زوال",
     sunset: "غروب آفتاب",
     tahajjud: "تہجد",
     midnight: "آدھی رات",
@@ -158,6 +163,7 @@ const interfaceTranslations = {
     azan: "الأذان",
     jamaah: "الإقامة",
     sunrise: "الشروق",
+    zawal: "الزوال",
     sunset: "الغروب",
     tahajjud: "التهجد",
     midnight: "منتصف الليل",
@@ -328,14 +334,25 @@ function getCategoryLabel(language, page, label) {
 
 const categories = [
   ["📖", "Al-Quran", "quran"],
-  ["🕌", "Pillars of Islam", "pillars-of-islam"],
-  ["🧭", "Pillars of Imaan", "pillars-of-imaan"],
-  ["✨", "99 Names of Allah", "allah-names"],
+  ["🕌", "Pillars: Islam", "pillars-of-islam"],
+  ["🧭", "Pillars: Imaan", "pillars-of-imaan"],
   ["🕊️", "Prophets", "prophets"],
   ["📜", "Hadiths", "hadiths"],
   ["👥", "Sahaba", "sahaba"],
   ["🤲", "Dua & Dhikr", "dua-dhikr"],
+  ["✨", "99 Names", "allah-names"],
 ];
+
+const navigationDescriptions = {
+  quran: "Read and reflect",
+  "pillars-of-islam": "Five pillars of practice",
+  "pillars-of-imaan": "Foundations of faith",
+  prophets: "Stories and lessons",
+  hadiths: "Prophetic narrations",
+  sahaba: "Companions of the Prophet",
+  "dua-dhikr": "Supplications and remembrance",
+  "allah-names": "Names and meanings",
+};
 
 const posts = [
   {
@@ -577,34 +594,143 @@ const posts = [
   })),
 ];
 
-const postsPerPage = 8;
+const postsPerPage = 10;
 const postsPageCount = Math.ceil(posts.length / postsPerPage);
 
+const dailyAyats = [
+  { text: "Indeed, with hardship comes ease.", reference: "Ash-Sharh 94:5–6" },
+  {
+    text: "Allah does not burden a soul beyond its capacity. asas asajss ah lorem10 sanga dajdgae kdhad adjye ",
+    reference: "Al-Baqarah 2:286",
+  },
+  {
+    text: "Indeed, Allah is with the patient.",
+    reference: "Al-Baqarah 2:153",
+  },
+  {
+    text: "Remember Me; I will remember you.",
+    reference: "Al-Baqarah 2:152",
+  },
+  {
+    text: "Surely, in the remembrance of Allah do hearts find comfort.",
+    reference: "Ar-Ra'd 13:28",
+  },
+  {
+    text: "Call upon Me; I will respond to you.",
+    reference: "Ghafir 40:60",
+  },
+  {
+    text: "Whoever relies upon Allah, He is sufficient for them.",
+    reference: "At-Talaq 65:3",
+  },
+  {
+    text: "Indeed, Allah loves those who rely upon Him.",
+    reference: "Al-Imran 3:159",
+  },
+  {
+    text: "And your Lord is going to give you, and you will be satisfied.",
+    reference: "Ad-Duha 93:5",
+  },
+  {
+    text: "Indeed, prayer prohibits immorality and wrongdoing.",
+    reference: "Al-Ankabut 29:45",
+  },
+];
+
+const dailyHadiths = [
+  {
+    text: "Deeds are judged by intentions, and each person receives according to what they intended.",
+    reference: "Sahih al-Bukhari 1",
+  },
+  {
+    text: "Faith includes wishing for others the good that you wish for yourself.",
+    reference: "Sahih al-Bukhari 13",
+  },
+  {
+    text: "Make matters easy, and do not drive people away.",
+    reference: "Sahih al-Bukhari 69",
+  },
+  {
+    text: "Modesty is a branch of faith.",
+    reference: "Sahih Muslim 35",
+  },
+  {
+    text: "Purification is part of faith.",
+    reference: "Sahih Muslim 223",
+  },
+  {
+    text: "Acts of charity include everyday goodness and remembrance.",
+    reference: "Sahih Muslim 1006",
+  },
+  {
+    text: "The one who begins a good practice receives its reward and the reward of those who follow it.",
+    reference: "Sahih Muslim 1017",
+  },
+  {
+    text: "Those who show mercy to others will receive mercy from Allah.",
+    reference: "Sahih Muslim 2319",
+  },
+  {
+    text: "Charity does not diminish wealth, and humility raises a person's honor.",
+    reference: "Sahih Muslim 2588",
+  },
+  {
+    text: "Gentleness beautifies whatever it is present in.",
+    reference: "Sahih Muslim 2593",
+  },
+];
+
+const dailyReminderRotationInterval = 2 * 60 * 1000;
+
 const prayers = [
-  { icon: "🌅", name: "Fajr", time: "05:25 AM", minutes: 315 },
-  { icon: "☀️", name: "Dhuhr", time: "01:15 PM", minutes: 795 },
-  { icon: "🌤️", name: "Asr", time: "03:20 PM", minutes: 920 },
-  { icon: "🌇", name: "Maghrib", time: "05:20 PM", minutes: 1045 },
-  { icon: "🌙", name: "Isha", time: "07:45 PM", minutes: 1200 },
+  { icon: "🌅", name: "Fajr", jamaahTime: "05:55 AM", jamaahMinutes: 385 },
+  { icon: "☀️", name: "Dhuhr", jamaahTime: "01:15 PM", jamaahMinutes: 810 },
+  { icon: "🌤️", name: "Asr", jamaahTime: "03:20 PM", jamaahMinutes: 940 },
+  { icon: "🌇", name: "Maghrib", jamaahTime: "05:23 PM", jamaahMinutes: 1058 },
+  { icon: "🌙", name: "Isha", jamaahTime: "07:30 PM", jamaahMinutes: 1185 },
 ];
 
 const sunTimesLocation = {
-  latitude: 27.30195,
-  longitude: 83.09633,
+  latitude: 26.8467,
+  latitude: 27.2993674,
+  longitude: 80.9462,
+  longitude: 83.0847162,
 };
 
-function formatSunTime(value) {
+function getSunTimeMinutes(value) {
   const match = typeof value === "string" && value.match(/T(\d{2}):(\d{2})/);
   if (!match) {
     throw new Error("The sun-times service returned an invalid time.");
   }
   const hour = Number(match[1]);
-  if (hour < 0 || hour > 23) {
+  const minute = Number(match[2]);
+  if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
     throw new Error("The sun-times service returned an invalid time.");
   }
-  return `${String(hour % 12 || 12).padStart(2, "0")}:${match[2]} ${
-    hour >= 12 ? "PM" : "AM"
-  }`;
+  return hour * 60 + minute;
+}
+
+function formatClockTime(totalMinutes) {
+  const normalizedMinutes = ((totalMinutes % 1440) + 1440) % 1440;
+  const hour = Math.floor(normalizedMinutes / 60);
+  const minute = normalizedMinutes % 60;
+  return `${String(hour % 12 || 12).padStart(2, "0")}:${String(minute).padStart(
+    2,
+    "0",
+  )} ${hour >= 12 ? "PM" : "AM"}`;
+}
+
+function formatSunTime(value) {
+  return formatClockTime(getSunTimeMinutes(value));
+}
+
+function formatZawalTime(sunrise, sunset) {
+  const sunriseMinutes = getSunTimeMinutes(sunrise);
+  const sunsetMinutes = getSunTimeMinutes(sunset);
+  if (sunsetMinutes <= sunriseMinutes) {
+    throw new Error("The sun-times service returned an invalid day.");
+  }
+  return formatClockTime(Math.round((sunriseMinutes + sunsetMinutes) / 2));
 }
 
 const pagePaths = {
@@ -613,6 +739,7 @@ const pagePaths = {
   help: "/help",
   privacy: "/privacy",
   disclaimer: "/disclaimer",
+  feedback: "/feedback",
   prayer: "/prayer",
   quran: "/quran",
   mosques: "/mosques",
@@ -633,6 +760,7 @@ const pagePaths = {
   namaz: "/namaz",
   hajj: "/hajj",
   umrah: "/umrah",
+  "hajj-umrah": "/hajj",
   jannat: "/jannat",
   jahannum: "/jahannum",
   "history-of-islam": "/history-of-islam",
@@ -643,16 +771,21 @@ const pagePaths = {
 };
 
 const pageInfo = {
-  prayer: ["DAILY WORSHIP", "Prayer times", photos.mosque],
+  feedback: [
+    "COMMUNITY VOICES",
+    "Feedback & testimonials",
+    photos.friends,
+  ],
+  prayer: ["DAILY WORSHIP", "Prayer times", photos.sunrise],
   quran: ["THE HOLY QURAN", "The Holy Quran", photos.quran],
   mosques: ["PLACES OF WORSHIP", "Mosques around the world", photos.mosque],
   "allah-names": [
     "THE MOST BEAUTIFUL NAMES",
     "99 Names of Allah",
-    photos.desert,
+    photos.quran,
   ],
-  donate: ["A LITTLE KINDNESS GOES A LONG WAY", "Donate", null],
-  names: ["MEANINGS AND INSPIRATION", "Boys & Girls Names", null],
+  donate: ["A LITTLE KINDNESS GOES A LONG WAY", "Donate", photos.friends],
+  names: ["MEANINGS AND INSPIRATION", "Boys & Girls Names", photos.friends],
   prophets: ["MESSENGERS OF ALLAH", "Prophets in Islam", photos.desert],
   books: ["YOUR ISLAMIC LIBRARY", "Islamic Books", photos.library],
   battles: [
@@ -664,18 +797,21 @@ const pageInfo = {
   caliphs: [
     "A LEGACY OF LEADERSHIP",
     "The Rightly Guided Caliphs",
+    photos.library,
+  ],
+  "pillars-of-islam": [
+    "THE FOUNDATIONS OF PRACTICE",
+    "Pillars of Islam",
     photos.mosque,
   ],
-  "pillars-of-islam": ["THE FOUNDATIONS OF PRACTICE", "Pillars of Islam", null],
-  "pillars-of-imaan": ["CORE BELIEFS", "Pillars of Imaan", null],
-  posts: ["READ · REFLECT · REMEMBER", "Daily Posts", null],
-  other: ["EXPLORE ISLAM24", "All categories", null],
+  "pillars-of-imaan": ["CORE BELIEFS", "Pillars of Imaan", photos.quran],
+  posts: ["READ · REFLECT · REMEMBER", "Daily Posts", photos.road],
+  other: ["EXPLORE ISLAM24", "All categories", photos.library],
   hadiths: ["HADITH COLLECTIONS", "Hadiths", photos.library],
   namaz: ["DAILY WORSHIP", "Namaz (Salah)", photos.mosque],
-  hajj: ["PILLAR OF ISLAM", "Hajj", photos.mosque],
-  umrah: ["A JOURNEY OF WORSHIP", "Umrah", photos.mosque],
-  jannat: ["THE HEREAFTER", "Jannat", photos.desert],
-  jahannum: ["THE HEREAFTER", "Jahannum", photos.desert],
+  "hajj-umrah": ["PILGRIMAGE", "Hajj & Umrah", photos.mosque],
+  jannat: ["THE HEREAFTER", "Jannat", photos.sunrise],
+  jahannum: ["THE HEREAFTER", "Jahannum", photos.sunset],
   "history-of-islam": ["PEOPLE AND EVENTS", "History of Islam", photos.library],
   muhaddis: ["PRESERVERS OF HADITH", "Muhaddis", photos.library],
   miracles: ["SIGNS BY ALLAH'S PERMISSION", "Miracles in Islam", photos.quran],
@@ -685,48 +821,35 @@ const pageInfo = {
 };
 
 const pageDescriptions = {
+  feedback: "Read feedback from people using Islam24.",
   prayer:
-    "A sample daily schedule. Prayer times vary by location and calculation method.",
-  quran:
-    "Read Arabic and English translations, and play recitation for each ayah.",
+    "Prayer times use the displayed schedule. Sunrise and sunset are calculated automatically for Lucknow.",
+  quran: "Read Arabic and English translations, and play recitation for each ayah.",
   mosques: "Explore notable mosques, their history, location, and photographs.",
   "allah-names": "Explore the beautiful names of Allah with English meanings.",
-  donate:
-    "Choose a trusted charitable organization and verify its details before donating.",
+  donate: "Choose a trusted charitable organization and verify its details before donating.",
   names: "Browse names and their commonly used meanings.",
-  prophets:
-    "Quran-based notes are shown with references. Dates are included only when reliable.",
+  prophets: "Quran-based notes are shown with references. Dates are included only when reliable.",
   books: "Browse hadith collections, Quran translations, and other Islamic books.",
-  battles:
-    "Select an event to see its date, sides, leaders, outcome, and location.",
-  sahaba:
-    "Biographical details are approximate where early historical sources differ.",
+  battles: "Select an event to see its date, sides, leaders, outcome, and location.",
+  sahaba: "Biographical details are approximate where early historical sources differ.",
   caliphs: "Learn about the four Rightly Guided Caliphs.",
-  "pillars-of-islam":
-    "Explore the five pillars of Islam. Select a tile to read more.",
-  "pillars-of-imaan":
-    "Explore the six pillars of Imaan. Select a tile to read more.",
+  "pillars-of-islam": "Explore the five pillars of Islam. Select a tile to read more.",
+  "pillars-of-imaan": "Explore the six pillars of Imaan. Select a tile to read more.",
   posts: "Reflections and reminders for everyday life.",
   other: "Browse all learning topics and sections.",
-  hadiths:
-    "Browse narrations from six well-known hadith collections. Numbering and grading can differ between editions and scholars.",
-  wallpapers:
-    "Download high-resolution Islamic wallpapers, cropped for a 9:16 phone screen.",
+  hadiths: "Browse narrations from six well-known hadith collections. Numbering and grading can differ between editions and scholars.",
+  wallpapers: "Download high-resolution Islamic wallpapers, cropped for a 9:16 phone screen.",
   namaz: "A basic introduction to the five daily prayers and their form.",
-  hajj: "An introductory guide to Hajj from the Quran and authentic Sunnah.",
-  umrah: "An introductory guide to Umrah; ask a qualified guide about rulings.",
+  "hajj-umrah":
+    "An introductory guide to Hajj and Umrah. Ask a qualified guide about personal rulings.",
   jannat: "Quranic teachings about Paradise, without unsupported descriptions.",
   jahannum: "Quranic teachings about the Fire and accountability.",
-  "history-of-islam":
-    "A concise timeline; historical dates can vary between sources.",
-  muhaddis:
-    "Meet major hadith scholars and learn how hadith collections are studied.",
-  miracles:
-    "Examples explicitly described in the Quran, with their references.",
-  "short-stories":
-    "Brief stories from rigorously authenticated hadith, with source references.",
-  "dua-dhikr":
-    "Read selected supplications and remembrance in Arabic with English meanings and references.",
+  "history-of-islam": "A concise timeline; historical dates can vary between sources.",
+  muhaddis: "Meet major hadith scholars and learn how hadith collections are studied.",
+  miracles: "Examples explicitly described in the Quran, with their references.",
+  "short-stories": "Brief stories from rigorously authenticated hadith, with source references.",
+  "dua-dhikr": "Read selected supplications and remembrance in Arabic with English meanings and references.",
 };
 
 const allCategories = [
@@ -737,25 +860,23 @@ const allCategories = [
   ["🤲", "Donate", "donate"],
   ["🤲", "Dua & Dhikr", "dua-dhikr"],
   ["📜", "Hadiths", "hadiths"],
-  ["🕋", "Hajj", "hajj"],
-  ["📜", "History of Islam", "history-of-islam"],
+  ["🕋", "Hajj & Umrah", "hajj-umrah"],
+  ["📜", "History: Islam", "history-of-islam"],
   ["🔥", "Jahannum", "jahannum"],
   ["🌿", "Jannat", "jannat"],
-  ["✨", "Miracles in Islam", "miracles"],
+  ["✨", "Miracles: Islam", "miracles"],
   ["🕌", "Mosques", "mosques"],
   ["📚", "Muhaddis", "muhaddis"],
   ["🧒", "Muslim Names", "names"],
   ["🕌", "Namaz", "namaz"],
-  ["🧭", "Pillars of Imaan", "pillars-of-imaan"],
-  ["🌟", "Pillars of Islam", "pillars-of-islam"],
+  ["🧭", "Pillars: Imaan", "pillars-of-imaan"],
+  ["🌟", "Pillars: Islam", "pillars-of-islam"],
   ["📝", "Posts", "posts"],
   ["🕰️", "Prayer times", "prayer"],
   ["🕊️", "Prophets", "prophets"],
   ["👥", "Sahaba", "sahaba"],
-  ["📖", "Short Stories", "short-stories"],
-  ["🕋", "Umrah", "umrah"],
   ["🖼️", "Wallpapers", "wallpapers"],
-  ["✨", "99 Names of Allah", "allah-names"],
+  ["✨", "99 Names", "allah-names"],
 ];
 
 const duaDhikrContent = {
@@ -960,9 +1081,10 @@ const duaDhikrContent = {
     {
       title: "Glorifying and praising Allah",
       arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
-      english: "Glory be to Allah and praise belongs to Him.",
+      english: "Glory be to Allah and praise belongs to Him. ( 100/day )",
       reference:
-        "Sahih Muslim 2691; the hadith mentions saying it one hundred times in a day.",
+        // "Sahih Muslim 2691; the hadith mentions saying it one hundred times in a day.",
+        "Sahih Muslim 2691",
     },
     {
       title: "Words beloved to Allah",
@@ -983,9 +1105,10 @@ const duaDhikrContent = {
       title: "Words to say after prayer",
       arabic:
         "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَاللَّهُ أَكْبَرُ",
-      english: "Glory be to Allah; praise belongs to Allah; Allah is the Greatest.",
+      english: "Glory be to Allah; praise belongs to Allah; Allah is the Greatest. ( 33 times each )",
       reference:
-        "Sahih Muslim 597; the narration describes saying each phrase thirty-three times after prayer.",
+        // "Sahih Muslim 597; the narration describes saying each phrase thirty-three times after prayer.",
+        "Sahih Muslim 597",
     },
     {
       title: "Seeking forgiveness",
@@ -1152,6 +1275,35 @@ const duaDhikrContent = {
       reference,
     })),
   ],
+  benefits: [
+    {
+      title: "Remembrance keeps the heart alive",
+      arabic:
+        "مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ",
+      english:
+        "The example of the one who remembers his Lord and the one who does not is like that of the living and the dead.",
+      hinglish:
+        "Jo apne Rabb ka zikr karta hai aur jo nahin karta, un dono ki misaal zinda aur murda ki tarah hai.",
+      reference: "Sahih al-Bukhari 6407",
+    },
+    {
+      title: "Allah remembers those who remember Him",
+      arabic: "أَنَا مَعَهُ إِذَا ذَكَرَنِي",
+      english: "I am with him when he remembers Me.",
+      hinglish: "Jab woh Mera zikr karta hai, to Main uske saath hota hoon.",
+      reference: "Sahih al-Bukhari 7405; Sahih Muslim 2675",
+    },
+    {
+      title: "Remembrance brings forgiveness",
+      arabic:
+        "مَنْ قَالَ سُبْحَانَ اللَّهِ وَبِحَمْدِهِ فِي يَوْمٍ مِائَةَ مَرَّةٍ حُطَّتْ خَطَايَاهُ وَإِنْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ",
+      english:
+        "Whoever says “Glory and praise be to Allah” one hundred times in a day, their sins are forgiven even if they are like the foam of the sea.",
+      hinglish:
+        "Jo shakhs ek din mein sau martaba “SubhanAllahi wa bihamdihi” kahe, uske gunah mita diye jaate hain, chahe woh samundar ke jhaag jitne hon.",
+      reference: "Sahih al-Bukhari 6405; Sahih Muslim 2691",
+    },
+  ],
 };
 
 const topicContent = {
@@ -1178,7 +1330,7 @@ const topicContent = {
       reference: "The Prophet ﷺ said: “Pray as you have seen me praying.” Sahih al-Bukhari 631",
     },
   ],
-  hajj: [
+  "hajj-umrah": [
     {
       title: "What is Hajj?",
       paragraphs: [
@@ -1200,8 +1352,6 @@ const topicContent = {
       ],
       reference: "For individual rulings, consult a qualified scholar.",
     },
-  ],
-  umrah: [
     {
       title: "What is Umrah?",
       paragraphs: [
@@ -1318,29 +1468,6 @@ const topicContent = {
       reference: "Quran 17:36",
     },
   ],
-  "short-stories": [
-    {
-      title: "The three travellers and the cave",
-      paragraphs: [
-        "Three men were trapped in a cave when a rock blocked its entrance. Each prayed to Allah, mentioning a sincere deed: caring for parents, refusing sin despite having the opportunity, and keeping a worker’s wages safe and growing. The rock moved a little after each prayer until they could leave.",
-      ],
-      reference: "Sahih al-Bukhari 2272; Sahih Muslim 2743",
-    },
-    {
-      title: "The man who killed a hundred",
-      paragraphs: [
-        "A man who had killed many people sought a way to repent. A knowledgeable worshipper told him repentance was possible and advised him to leave his corrupt surroundings for a better community. He set out, died on the way, and Allah’s mercy was shown to him because he had turned sincerely toward good.",
-      ],
-      reference: "Sahih al-Bukhari 3470; Sahih Muslim 2766",
-    },
-    {
-      title: "The leper, the bald man, and the blind man",
-      paragraphs: [
-        "Allah tested three men from the Children of Israel and restored their health. Each was later given wealth. Two denied the blessings and treated a needy visitor harshly; the third remembered his earlier hardship, acknowledged Allah’s favour, and gave generously. The story teaches gratitude and compassion.",
-      ],
-      reference: "Sahih al-Bukhari 3464; Sahih Muslim 2964",
-    },
-  ],
 };
 
 const prophetIcons = {
@@ -1385,6 +1512,7 @@ const companionIcons = {
   "Sa’id ibn Zayd RA": "🌿",
   "Abu Ubaydah ibn Jarrah RA": "🔑",
 };
+
 const caliphProfiles = Object.fromEntries(
   [
     "Abu Bakr as-Siddiq RA",
@@ -1397,7 +1525,7 @@ const caliphs = Object.keys(caliphProfiles);
 
 const islamPillars = [
   {
-    title: "Shahada · Declaration of faith",
+    title: "Shahada",
     detail:
       "The testimony that none has the right to be worshipped but Allah, and that Muhammad is the Messenger of Allah. It is the foundation of a Muslim’s faith.",
     details: [
@@ -1423,7 +1551,7 @@ const islamPillars = [
     reference: "Quran 2:43; Sahih al-Bukhari 8",
   },
   {
-    title: "Zakat · Obligatory charity",
+    title: "Zakat",
     detail:
       "The obligatory giving of a prescribed share of qualifying wealth to eligible recipients, subject to its conditions.",
     details: [
@@ -1436,7 +1564,7 @@ const islamPillars = [
     reference: "Quran 9:60; Sahih al-Bukhari 8",
   },
   {
-    title: "Sawm · Fasting Ramadan",
+    title: "Sawm · Fasting",
     detail:
       "Fasting from dawn until sunset during Ramadan is an act of worship prescribed for Muslims, with exemptions described in Islamic law.",
     details: [
@@ -1478,7 +1606,7 @@ const imaanPillars = [
     reference: "Quran 112:1–4; Sahih Muslim 8",
   },
   {
-    title: "Belief in the angels",
+    title: "Belief in Angels",
     detail:
       "Belief that angels are real creations of Allah who carry out the duties assigned to them.",
     details: [
@@ -1491,7 +1619,7 @@ const imaanPillars = [
     reference: "Quran 2:285; Sahih Muslim 8",
   },
   {
-    title: "Belief in the revealed books",
+    title: "Belief in Books",
     detail:
       "Belief in the scriptures Allah revealed to His messengers, including the Quran, which Muslims regard as the final revelation.",
     details: [
@@ -1504,7 +1632,7 @@ const imaanPillars = [
     reference: "Quran 2:285; Sahih Muslim 8",
   },
   {
-    title: "Belief in the messengers",
+    title: "Belief in Prophets",
     detail:
       "Belief in the messengers Allah sent to guide people, without rejecting any of those He named.",
     details: [
@@ -1567,41 +1695,61 @@ function getRoute(pathname) {
 }
 
 function formatTime(totalMinutes) {
-  const date = new Date();
-  date.setHours(Math.floor(totalMinutes / 60), totalMinutes % 60, 0, 0);
-  return date.toLocaleTimeString("en-IN", {
+  const normalizedMinutes = ((totalMinutes % 1440) + 1440) % 1440;
+  const date = new Date(Date.UTC(2020, 0, 1, 0, normalizedMinutes));
+  return date.toLocaleTimeString("en-IN-u-ca-islamic-umalqura", {
     hour: "numeric",
     minute: "2-digit",
+    timeZone: "UTC",
   });
 }
 
+function getMinutesInTimeZone(date, timeZone) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const hour = Number(parts.find((part) => part.type === "hour")?.value);
+  const minute = Number(parts.find((part) => part.type === "minute")?.value);
+  return hour * 60 + minute;
+}
+
+function getAzanMinutes(prayer) {
+  return prayer.jamaahMinutes - (prayer.name === "Fajr" ? 30 : 15);
+}
+
 function getNextPrayer(now) {
-  const currentMinutes = now.getHours() * 60 + now.getMinutes();
-  const nextPrayer = prayers.find((prayer) => prayer.minutes > currentMinutes);
+  const currentMinutes = getMinutesInTimeZone(now, "Asia/Kolkata");
+  const nextPrayer = prayers.find(
+    (prayer) => getAzanMinutes(prayer) > currentMinutes,
+  );
   const prayer = nextPrayer || prayers[0];
-  const minutes = prayer.minutes + (nextPrayer ? 0 : 24 * 60);
+  const dayOffset = nextPrayer ? 0 : 24 * 60;
   return {
     ...prayer,
-    azan: formatTime(minutes),
-    jamaah: formatTime(minutes + 15),
+    azan: formatTime(getAzanMinutes(prayer) + dayOffset),
+    jamaah: formatTime(prayer.jamaahMinutes + dayOffset),
   };
 }
 
 function getNightPrayerTimes() {
   const fajr = prayers.find((prayer) => prayer.name === "Fajr");
   const maghrib = prayers.find((prayer) => prayer.name === "Maghrib");
-  const fajrNextDay = fajr.minutes + 24 * 60;
-  const nightDuration = fajrNextDay - maghrib.minutes;
+  const maghribAzan = getAzanMinutes(maghrib);
+  const fajrNextDayAzan = getAzanMinutes(fajr) + 24 * 60;
+  const nightDuration = fajrNextDayAzan - maghribAzan;
   return [
     {
       icon: "🌙",
       name: "Tahajjud",
-      time: formatTime(maghrib.minutes + (nightDuration * 2) / 3),
+      time: formatTime(maghribAzan + (nightDuration * 2) / 3),
     },
     {
       icon: "🌌",
       name: "Midnight",
-      time: formatTime(maghrib.minutes + nightDuration / 2),
+      time: formatTime(maghribAzan + nightDuration / 2),
     },
   ];
 }
@@ -1645,21 +1793,97 @@ function readLanguage() {
     : "en";
 }
 
+const socialLinks = [
+  { name: "Facebook", href: "https://www.facebook.com", icon: "facebook" },
+  { name: "Instagram", href: "https://www.instagram.com", icon: "instagram" },
+  { name: "YouTube", href: "https://www.youtube.com", icon: "youtube" },
+  { name: "X", href: "https://x.com", icon: "x" },
+  { name: "WhatsApp", href: "https://www.whatsapp.com", icon: "whatsapp" },
+];
+
+function SocialMediaLinks({ className }) {
+  return (
+    <div className={className} role="group" aria-label="Social media">
+      {socialLinks.map(({ name, href, icon }) => (
+        <a
+          aria-label={name}
+          href={href}
+          key={name}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <SocialIcon icon={icon} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+function SocialIcon({ icon }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {icon === "facebook" && (
+        <path
+          d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.5-1.5h1.7V3.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 4V10H8.5v3h2.6v8H14Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      )}
+      {icon === "instagram" && (
+        <>
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="18" cy="6.5" r="0.8" fill="currentColor" />
+        </>
+      )}
+      {icon === "youtube" && (
+        <>
+          <rect x="2.5" y="5" width="19" height="14" rx="4" />
+          <path d="m10 9 5 3-5 3V9Z" />
+        </>
+      )}
+      {icon === "x" && <path d="M4 3h4.5l11.5 18h-4.5L4 3Zm0 18L20 3" />}
+      {icon === "whatsapp" && (
+        <>
+          <path d="M20.3 11.8a8.3 8.3 0 0 1-12.2 7.3L3 20l1-4.9a8.3 8.3 0 1 1 16.3-3.3Z" />
+          <path d="M8.5 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.3.6-.1.5-.4 1.2-.9 1.5-.5.4-1.1.5-1.8.3-1-.3-2.2-.8-3.5-2-1.1-1-2-2.3-2.2-3.3-.2-.9.1-1.8.6-2.4Z" />
+        </>
+      )}
+      {icon === "copy" && (
+        <>
+          <rect x="8" y="8" width="13" height="13" rx="2" />
+          <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function App() {
   const [route, setRoute] = useState(() => getRoute(window.location.pathname));
   const [selectedProphet, setSelectedProphet] = useState("");
   const [selectedCompanion, setSelectedCompanion] = useState("");
   const [selectedBattle, setSelectedBattle] = useState("");
   const [selectedCaliph, setSelectedCaliph] = useState("");
-  const [selectedMosque, setSelectedMosque] = useState(null);
+  const [selectedMosque, setSelectedMosque] = useState(mosques[0]);
   const [selectedHadithBook, setSelectedHadithBook] = useState("bukhari");
   const [selectedHadithPage, setSelectedHadithPage] = useState(1);
   const [postsPage, setPostsPage] = useState(1);
   const [now, setNow] = useState(() => new Date());
+  const [dailyReminderIndex, setDailyReminderIndex] = useState(0);
   const [language, setLanguage] = useState(readLanguage);
   const [sunTimes, setSunTimes] = useState({
     sunrise: "--:--",
     sunset: "--:--",
+    zawal: "--:--",
   });
   const [sunTimesError, setSunTimesError] = useState("");
   const [profile, setProfile] = useState(readProfile);
@@ -1684,8 +1908,14 @@ function App() {
   const [savedPosts, setSavedPosts] = useState({});
   const audioRef = useRef(null);
   const article = route.post || posts[0];
+  const topicPage =
+    route.page === "hajj" || route.page === "umrah"
+      ? "hajj-umrah"
+      : route.page;
   const nextPrayer = useMemo(() => getNextPrayer(now), [now]);
   const nightPrayerTimes = useMemo(() => getNightPrayerTimes(), []);
+  const dailyAyat = dailyAyats[dailyReminderIndex];
+  const dailyHadith = dailyHadiths[dailyReminderIndex];
   const t = (key) => getInterfaceText(language, key);
 
 
@@ -1728,6 +1958,13 @@ useEffect(() => {
 }, []);
 
 useEffect(() => {
+  const timer = window.setInterval(() => {
+    setDailyReminderIndex((index) => (index + 1) % dailyAyats.length);
+  }, dailyReminderRotationInterval);
+  return () => window.clearInterval(timer);
+}, []);
+
+useEffect(() => {
   const controller = new AbortController();
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
@@ -1753,6 +1990,7 @@ useEffect(() => {
       setSunTimes({
         sunrise: formatSunTime(sunrise),
         sunset: formatSunTime(sunset),
+        zawal: formatZawalTime(sunrise, sunset),
       });
       setSunTimesError("");
     } catch (error) {
@@ -1935,7 +2173,7 @@ const showHero = (page, title) => {
       <button className="back-link" onClick={() => navigate("home")}>
         {t("backHome")}
       </button>
-      <span className="eyebrow">{eyebrow}</span>
+      {/* <span className="eyebrow">{eyebrow}</span> */}
       <h1>{title || getCategoryLabel(language, page, defaultTitle)}</h1>
       <p>{pageDescriptions[page]}</p>
     </header>
@@ -1956,29 +2194,12 @@ const handleProfileSave = (event) => {
   setProfileOpen(false);
 };
 
-const shareArticle = async () => {
-  if (!navigator.share) {
-    setShareMessage("Sharing is not supported here. Use Copy link instead.");
-    return;
-  }
-  try {
-    await navigator.share({
-      title: article.title,
-      text: `${article.tag}: ${article.title}`,
-      url: window.location.href,
-    });
-    setShareMessage("Article shared.");
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      setShareMessage("Could not share this article. Please try again.");
-    }
-  }
-};
-
-const copyArticleLink = async () => {
+const copyArticleLink = async (
+  message = "Article link copied.",
+) => {
   try {
     await navigator.clipboard.writeText(window.location.href);
-    setShareMessage("Article link copied.");
+    setShareMessage(message);
   } catch {
     setShareMessage(
       "Could not copy the link. Check browser clipboard permissions.",
@@ -2018,7 +2239,8 @@ const handleAudioEnded = () => {
 
       <LiveDateStrip />
 
-      {/* NAVBAR */}
+      {/* HEADER */}
+
       <header className="topbar">
 
         {/* LOGO */}
@@ -2027,7 +2249,10 @@ const handleAudioEnded = () => {
         </div>
 
         <div className="topbar-actions">
-
+          <button className="donate-nav-button" type="button" aria-current={route.page === "donate" ? "page" : undefined} onClick={() => navigate("donate")} >
+            <span className="donate-nav-icon" aria-hidden="true"> 🤲 </span>
+            Donate
+          </button>
           <button
             className="theme-toggle"
             onClick={() => setDarkMode((enabled) => !enabled)}
@@ -2055,9 +2280,6 @@ const handleAudioEnded = () => {
             </svg>
           </button>
 
-          <button className="donate-btn" onClick={() => navigate("donate")} aria-current={route.page === "donate" ? "page" : undefined}>
-            <span>🤲 {t("donate")}</span>
-          </button>
           <div className="menu-container">
             <button
               className="menu-toggle"
@@ -2069,25 +2291,46 @@ const handleAudioEnded = () => {
             >
               <span />
               <span />
-              <span />
             </button>
             {menuOpen && (
-              <nav
-                className="site-navigation-menu"
-                id="site-navigation-menu"
-                aria-label="Site navigation"
-              >
-                {categories.map(([, label, page]) => (
-                  <button
-                    className="site-navigation-link"
-                    key={page}
-                    type="button"
-                    aria-current={route.page === page ? "page" : undefined}
-                    onClick={() => navigate(page)}
-                  >
-                    {getCategoryLabel(language, page, label)}
-                  </button>
-                ))}
+              <nav className="site-navigation-menu" id="site-navigation-menu" aria-label="Site navigation" >
+                <div className="site-navigation-heading">
+
+                  <span className="site-navigation-heading-icon" aria-hidden="true">
+                    ✨
+                  </span>
+
+                  <div>
+                    <strong>Explore Islam24</strong>
+                    <span>Learning, prayer and reflection</span>
+                  </div>
+                </div>
+                <div className="site-navigation-grid">
+                  {categories.map(([icon, label, page]) => (
+                    <button
+                      className="site-navigation-link"
+                      key={page}
+                      type="button"
+                      aria-current={route.page === page ? "page" : undefined}
+                      onClick={() => navigate(page)}
+                    >
+                      <span className="site-navigation-link-icon" aria-hidden="true">
+                        {icon}
+                      </span>
+                      <span className="site-navigation-link-label">
+                        {getCategoryLabel(language, page, label)}
+                        <small>{navigationDescriptions[page]}</small>
+                      </span>
+                      <span className="site-navigation-link-arrow" aria-hidden="true">
+                        ›
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="site-navigation-footer">
+                  <span aria-hidden="true">☾</span>
+                  <span>Take a moment to learn something new today.</span>
+                </div>
               </nav>
             )}
           </div>
@@ -2103,6 +2346,7 @@ const handleAudioEnded = () => {
 
       <main className="main-content">
         {footerPages[route.page] && (
+
           <section className="footer-page panel">
             <h1>{t(footerTitleKeys[route.page])}</h1>
             {footerPages[route.page].paragraphs.map((paragraph) => (
@@ -2113,73 +2357,75 @@ const handleAudioEnded = () => {
 
         {route.page === "home" && (
           <>
-            <HomePrayerOverview
-              nightPrayerTimes={nightPrayerTimes}
-              language={language}
-              onLanguageChange={setLanguage}
-              sunTimes={sunTimes}
-              sunTimesError={sunTimesError}
-              t={t}
-            />
+            <HomePrayerOverview nightPrayerTimes={nightPrayerTimes} language={language} nextPrayer={nextPrayer} onPrayerClick={() => navigate("prayer")} onLanguageChange={setLanguage} sunTimes={sunTimes}
+              sunTimesError={sunTimesError} t={t}/>
+
+            {/* NEXT PRAYER TIMES */}
+
             <section className="section-block prayer-home-section">
-              <PrayerHighlight
-                prayer={nextPrayer}
-                onClick={() => navigate("prayer")}
-                t={t}
-              />
+              <PrayerHighlight prayer={nextPrayer} onClick={() => navigate("prayer")} t={t}/>
             </section>
 
-            <section
-              className="section-block"
-              aria-label={t("categories")}
-            >
+            {/* HOME : CATEGORIES */}
+
+            <section className="section-block" aria-label={t("categories")}>
               <div className="section-heading">
                 <h2>{t("categories")}</h2>
                 <button onClick={() => navigate("other")}>{t("exploreAll")}</button>
               </div>
               <div className="category-grid">
                 {categories.map(([icon, label, page]) => (
-                  <button
-                    className="category-card"
-                    key={page}
-                    onClick={() => navigate(page)}
-                  >
-                    <span className="category-icon" aria-hidden="true">
-                      {icon}
-                    </span>
+                  <button className="category-card" key={page} onClick={() => navigate(page)} >
+                    <span className="category-icon" aria-hidden="true"> {icon} </span>
                     <span>{getCategoryLabel(language, page, label)}</span>
                   </button>
                 ))}
               </div>
             </section>
 
-            <section
-              className="daily-highlights"
-              aria-label={t("dailyReminders")}
-            >
-              <article
-                className="daily-card ayat-card"
-                style={{ "--card-image": `url("${photos.road}")` }}
-              >
+            {/* DAILY AYATs & DADITHs */}
+
+            <section className="daily-highlights" aria-label={t("dailyReminders")} >
+              <article className="daily-card ayat-card" style={{ "--card-image": `url("${photos.sunrise}")` }} >
                 <span className="eyebrow">{t("ayatOfTheDay")}</span>
-                <p>“Indeed, with hardship comes ease.”</p>
-                <small>Ash-Sharh 94:5–6</small>
+                <p>“{dailyAyat.text}”</p>
+                <small>{dailyAyat.reference}</small>
               </article>
-              <DailyHadith t={t} />
+              <DailyHadith t={t} hadith={dailyHadith} />
             </section>
 
-            <FeedbackSection t={t} />
+            {/* FEEDBACKs */}
+
+            <FeedbackSection t={t} onSeeAll={() => navigate("feedback")} />
+
+            {/* CONTACT US */}
+
+            {/* <section>
+              <div className="section-heading">
+                <h3>Connect with us</h3>
+              </div>
+              <div>
+                <h2>Lets join us on...</h2>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Similique explicabo aut reprehenderit accusamus aliquam atque, voluptas asperiores ullam magni quis consequatur enim? Perfer impedit blanditiis, voluptatibus neque nemo sequi totam beatae vitae eaque odio. Consequuntur enim itaque fugiat voluptatem repellat blanditiis quisquam ut cupiditate vero odit. Vitae accusantium mollitia saepe cum fuga quam, deserunt quae fugit omnis, porro nostrum eligendi neque enim.</p>
+              </div>
+            </section> */}
+
+            {/* DAILY POSTs */}
 
             <section className="home-posts-section">
               <div className="section-heading">
                 <h2>{t("latestPosts")}</h2>
                 <button onClick={() => navigate("posts")}>{t("seeAll")}</button>
               </div>
-              <PostGrid
-                posts={posts.slice(0, 4)}
-                onSelect={openArticle}
-              />
+              <PostGrid posts={posts.slice(0, 4)} onSelect={openArticle} />
             </section>
+          </>
+        )}
+
+        {route.page === "feedback" && (
+          <>
+            {showHero("feedback")}
+            <FeedbackSection t={t} showAll />
           </>
         )}
 
@@ -2187,16 +2433,17 @@ const handleAudioEnded = () => {
           <>
             {showHero("prayer")}
             <p className="location-note">
-              Sample schedule shown in India local time. Actual prayer times
-              depend on your location and calculation method. Midnight is
-              halfway between Maghrib and the next Fajr; Tahajjud begins at the
-              start of the final third.
+              The displayed prayer schedule gives Jamaat times. Azaan is 15
+              minutes earlier, except Fajr which is 30 minutes earlier.
+              Sunrise and sunset are calculated automatically for Lucknow.
+              Midnight is halfway between Maghrib and the next Fajr; Tahajjud
+              begins when the final third of the night starts.
             </p>
 
             {/* PRAYER TIMINGs */}
 
             <h2 className="prayer-list-heading">
-              5 Prayer Timings:
+              5 Prayer Jamaat Timings:
             </h2>
             <section className="prayer-list" aria-label="Daily prayer times">
               {prayers.map((prayer) => (
@@ -2205,7 +2452,7 @@ const handleAudioEnded = () => {
                     {prayer.icon}
                   </span>
                   <strong>{prayer.name}</strong>
-                  <span>{prayer.time}</span>
+                  <span>{prayer.jamaahTime}</span>
                 </div>
               ))}
             </section>
@@ -2425,62 +2672,72 @@ const handleAudioEnded = () => {
         {route.page === "mosques" && (
           <>
             {showHero("mosques")}
-            <div className="mosque-grid">
-              {mosques.map((mosque) => (
-                <button
-                  className={`mosque-card mosque-select ${
-                    selectedMosque?.name === mosque.name ? "selected" : ""
-                  }`}
-                  key={mosque.name}
-                  onClick={() => setSelectedMosque(mosque)}
-                  aria-pressed={selectedMosque?.name === mosque.name}
-                >
-                  <img src={mosque.url} alt="" loading="lazy" />
-                  <span className="mosque-select-name">{mosque.name}</span>
-                  <span className="mosque-select-location">
-                    {mosque.city}, {mosque.country}
-                  </span>
-                </button>
-              ))}
-            </div>
-            {selectedMosque ? (
-              <article className="mosque-detail-card panel">
-                <img
-                  src={selectedMosque.url}
-                  alt={selectedMosque.name}
-                  loading="lazy"
+            <div className="mosque-explorer">
+              <section className="mosque-grid" aria-label="Mosque list">
+                {mosques.map((mosque) => (
+                  <div className="mosque-entry" key={mosque.name}>
+                    <button
+                      className={`mosque-card mosque-select ${
+                        selectedMosque?.name === mosque.name ? "selected" : ""
+                      }`}
+                      onClick={() => setSelectedMosque(mosque)}
+                      aria-pressed={selectedMosque?.name === mosque.name}
+                    >
+                      <img src={mosque.url} alt="" loading="lazy" />
+                      <span className="mosque-select-name">{mosque.name}</span>
+                      <span className="mosque-select-location">
+                        {mosque.city}, {mosque.country}
+                      </span>
+                    </button>
+                  </div>
+                ))}
+              </section>
+              {selectedMosque ? (
+                <article className="mosque-detail-card panel">
+                  <img
+                    src={selectedMosque.url}
+                    alt={selectedMosque.name}
+                    loading="lazy"
+                  />
+                  <div className="mosque-copy">
+                    <h2>{selectedMosque.name}</h2>
+                    <p className="mosque-location">
+                      {selectedMosque.city}, {selectedMosque.country}
+                    </p>
+                    <p>{selectedMosque.detail}</p>
+                    <dl className="mosque-facts">
+                      <div>
+                        <dt>Established</dt>
+                        <dd>{selectedMosque.period}</dd>
+                      </div>
+                    </dl>
+                    <p className="mosque-image-attribution">
+                      Photo by{" "}
+                      <a
+                        href={selectedMosque.source}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {selectedMosque.credit}
+                      </a>{" "}
+                      ·{" "}
+                      <a
+                        href={selectedMosque.licenseUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {selectedMosque.license}
+                      </a>
+                    </p>
+                  </div>
+                </article>
+              ) : (
+                <SelectionPanel
+                  empty="Choose a mosque"
+                  description="Select a mosque from the list to see its location, history, and photo details."
                 />
-                <div className="mosque-copy">
-                  <h2>{selectedMosque.name}</h2>
-                  <p className="mosque-location">
-                    {selectedMosque.city}, {selectedMosque.country}
-                  </p>
-                  <p>{selectedMosque.detail}</p>
-                  <dl className="mosque-facts">
-                    <div>
-                      <dt>Year built</dt>
-                      <dd>{selectedMosque.yearBuilt}</dd>
-                    </div>
-                    <div>
-                      <dt>Built by</dt>
-                      <dd>{selectedMosque.builtBy}</dd>
-                    </div>
-                  </dl>
-                  <a
-                    href={selectedMosque.source}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Image: {selectedMosque.credit} · {selectedMosque.license}
-                  </a>
-                </div>
-              </article>
-            ) : (
-              <SelectionPanel
-                empty="Choose a mosque"
-                description="Select a mosque above to see its location, construction history, and details."
-              />
-            )}
+              )}
+            </div>
           </>
         )}
 
@@ -2490,7 +2747,9 @@ const handleAudioEnded = () => {
             <div className="names-grid allah-grid">
               {allahNames.map(([name, meaning], index) => (
                 <article className="name-card" key={name}>
-                  <span className="name-index">{index + 1}</span>
+                  <span className="name-index">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <h2>{name}</h2>
                   <p>{meaning}</p>
                 </article>
@@ -2511,31 +2770,72 @@ const handleAudioEnded = () => {
           <>
             {showHero("donate")}
             <section className="panel donation-panel">
-              <span className="donation-icon" aria-hidden="true">
-                🤲
-              </span>
-              <h2>Give with care</h2>
-              <p>
-                Use the bank details below to make a donation. This site does
-                not process payments; please verify the details before sending
-                money.
-              </p>
-              <dl className="detail-list donation-details">
-                <DetailRow label="Account number" value="3681152474" />
-                <DetailRow label="IFSC code" value="CBIN0257416" />
-                <DetailRow label="Branch" value="Naugarh" />
-                <DetailRow label="Account type" value="Savings" />
-                <DetailRow label="Account name" value="Arshad Waseem" />
-              </dl>
-              <div className="demo-payment-qr">
-                <DemoQrCode />
-                <strong>Demo QR code</strong>
-                <span>Not scannable for payment</span>
+              <div className="donation-heading">
+                <span className="donation-icon" aria-hidden="true">🤲</span>
+                <div>
+                  <span className="donation-eyebrow">SUPPORT WITH SINCERITY</span>
+                  <h2>Give with care</h2>
+                  <p>
+                    If you choose to contribute, review the details carefully.
+                    This website does not process donations or card payments.
+                  </p>
+                </div>
               </div>
-              <div className="accepted-cards">
-                <strong>Cards accepted</strong>
-                <span>VISA · Mastercard · RuPay · Other major cards</span>
-                <small>This page does not process card payments.</small>
+              <div className="donation-content-grid">
+                <section className="donation-account-card" aria-labelledby="donation-account-title">
+                  <div className="donation-section-heading">
+                    <span aria-hidden="true">🏦</span>
+                    <div>
+                      <h3 id="donation-account-title">Account details</h3>
+                      <p>Bank transfer information</p>
+                    </div>
+                  </div>
+                  <dl className="detail-list donation-details">
+                    <DetailRow label="Account name" value="Arshad Waseem" />
+                    <DetailRow label="Account number" value="3681152474" />
+                    <DetailRow label="IFSC code" value="CBIN0257416" />
+                    <DetailRow label="Branch" value="Naugarh" />
+                    <DetailRow label="Account type" value="Savings" />
+                  </dl>
+                  <section className="accepted-cards" aria-labelledby="accepted-cards-title">
+                    <div className="accepted-cards-heading">
+                      <strong id="accepted-cards-title">Cards accepted</strong>
+                      <span>For reference</span>
+                    </div>
+                    <div className="accepted-card-brands" aria-label="Visa, Mastercard, and RuPay">
+                      <span className="accepted-card-brand visa" role="img" aria-label="Visa">
+                        VISA
+                      </span>
+                      <span className="accepted-card-brand mastercard" role="img" aria-label="Mastercard">
+                        <span className="mastercard-symbol" aria-hidden="true" />
+                        <span className="card-brand-caption" aria-hidden="true">mastercard</span>
+                      </span>
+                      <span className="accepted-card-brand rupay" role="img" aria-label="RuPay">
+                        <span>Ru</span><span>Pay</span>
+                      </span>
+                    </div>
+                    <small>Card payments are not available on this website.</small>
+                  </section>
+                </section>
+                <div className="donation-payment-stack">
+                  <section className="donation-qr-card" aria-labelledby="donation-qr-title">
+                    <div className="donation-section-heading">
+                      <span aria-hidden="true">▦</span>
+                      <div>
+                        <h3 id="donation-qr-title">QR code preview</h3>
+                        <p>QR preview</p>
+                      </div>
+                    </div>
+                    <div className="demo-payment-qr">
+                      <DemoQrCode />
+                      <strong>Demo QR code</strong>
+                      <span>Not scannable for payment</span>
+                    </div>
+                  </section>
+                  <p className="donation-safety-note">
+                    Please independently verify the recipient and account details before sending money.
+                  </p>
+                </div>
               </div>
             </section>
           </>
@@ -2579,15 +2879,12 @@ const handleAudioEnded = () => {
             {battleSections.map((section) => (
               <section className="list-section" key={section.title}>
                 <h2>{section.title}</h2>
-                <div className="simple-grid compact-list-grid">
+                <div className="simple-grid compact-list-grid battle-grid">
                   {section.events.map((battle) => (
-                    <button
-                      className={`simple-card ${
+                    <button className={`simple-card battle-card ${
                         selectedBattle === battle ? "selected" : ""
                       }`}
-                      key={battle}
-                      onClick={() => setSelectedBattle(battle)}
-                    >
+                      key={battle} onClick={() => setSelectedBattle(battle)}>
                       <span>{battle}</span>
                       <span className="chevron">›</span>
                     </button>
@@ -2623,17 +2920,10 @@ const handleAudioEnded = () => {
                 {prophetNames.map((name) => (
                   <button
                     className={`simple-card prophet-card ${
-                      selectedProphet === name ? "selected" : ""
-                    }`}
-                    key={name}
-                    onClick={() => setSelectedProphet(name)}
-                  >
-                    <span className="prophet-icon" aria-hidden="true">
-                      {prophetIcons[name] || "🌙"}
-                    </span>
-                    <span>
-                      Hazrat {name}{" "}
-                      <span className="arabic-small" lang="ar">
+                      selectedProphet === name ? "selected" : "" }`}
+                    key={name} onClick={() => setSelectedProphet(name)}>
+                    <span className="prophet-icon" aria-hidden="true">{prophetIcons[name] || "🌙"}</span>
+                    <span>Hazrat {name}{" "}<span className="arabic-small" lang="ar">
                         عليه السلام
                       </span>
                     </span>
@@ -2778,11 +3068,11 @@ const handleAudioEnded = () => {
           <WallpaperPage showHero={showHero} />
         )}
 
-        {topicContent[route.page] && (
+        {topicContent[topicPage] && (
           <TopicPage
-            page={route.page}
+            page={topicPage}
             showHero={showHero}
-            sections={topicContent[route.page]}
+            sections={topicContent[topicPage]}
           />
         )}
 
@@ -2847,56 +3137,100 @@ const handleAudioEnded = () => {
             {showHero("posts", article.title)}
             <article className="article-content panel">
               <img className="article-image" src={article.image} alt="" />
-              <span className="article-tag">{article.tag}</span>
-              <p className="article-summary">{article.summary}</p>
-              <small>{article.time}</small>
-              {article.content.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {article.quote && (
-                <blockquote>
-                  “{article.quote}”<cite> — {article.reference}</cite>
-                </blockquote>
-              )}
-              <button
-                className={`save-button ${
-                  savedPosts[article.title] ? "saved" : ""
-                }`}
-                onClick={() =>
-                  setSavedPosts((current) => ({
-                    ...current,
-                    [article.title]: !current[article.title],
-                  }))
-                }
-              >
-                {savedPosts[article.title]
-                  ? "✓ Saved for later"
-                  : "♡ Save reflection"}
-              </button>
-              <section
-                className="article-sharing"
-                aria-label="Share this article"
-              >
-                <h2>Share this reflection</h2>
-                <div className="share-actions">
-                  <button onClick={shareArticle}>Share</button>
-                  <button onClick={copyArticleLink}>Copy link</button>
-                  <a
-                    href={`https://wa.me/?text=${encodeURIComponent(
-                      `${article.title} ${window.location.href}`,
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    WhatsApp
-                  </a>
-                </div>
-                {shareMessage && (
-                  <p className="share-message" role="status">
-                    {shareMessage}
-                  </p>
+              <div className="article-copy">
+                <span className="article-tag">{article.tag}</span>
+                <p className="article-summary">{article.summary}</p>
+                <small>{article.time}</small>
+                {article.content.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {article.quote && (
+                  <blockquote>
+                    “{article.quote}”<cite> — {article.reference}</cite>
+                  </blockquote>
                 )}
-              </section>
+                <button
+                  className={`save-button ${
+                    savedPosts[article.title] ? "saved" : ""
+                  }`}
+                  onClick={() =>
+                    setSavedPosts((current) => ({
+                      ...current,
+                      [article.title]: !current[article.title],
+                    }))
+                  }
+                >
+                  {savedPosts[article.title]
+                    ? "✓ Saved for later"
+                    : "♡ Save reflection"}
+                </button>
+                <section
+                  className="article-sharing"
+                  aria-label="Share this article"
+                >
+                  <h2>Share this reflection</h2>
+                  <div className="share-actions">
+                    <a
+                      aria-label="Share on Facebook"
+                      title="Share on Facebook"
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                        window.location.href,
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <SocialIcon icon="facebook" />
+                    </a>
+                    <button
+                      type="button"
+                      aria-label="Copy link to share on Instagram"
+                      title="Copy link to share on Instagram"
+                      onClick={() =>
+                        copyArticleLink(
+                          "Article link copied. Open Instagram and paste it into your post or story.",
+                        )
+                      }
+                    >
+                      <SocialIcon icon="instagram" />
+                    </button>
+                    <a
+                      aria-label="Share on WhatsApp"
+                      title="Share on WhatsApp"
+                      href={`https://wa.me/?text=${encodeURIComponent(
+                        `${article.title} ${window.location.href}`,
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <SocialIcon icon="whatsapp" />
+                    </a>
+                    <a
+                      aria-label="Share on X"
+                      title="Share on X"
+                      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
+                        article.title,
+                      )}&url=${encodeURIComponent(window.location.href)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <SocialIcon icon="x" />
+                    </a>
+                    <button
+                      type="button"
+                      aria-label="Copy article link"
+                      title="Copy article link"
+                      onClick={() => copyArticleLink()}
+                    >
+                      <SocialIcon icon="copy" />
+                    </button>
+                  </div>
+                  {shareMessage && (
+                    <p className="share-message" role="status">
+                      {shareMessage}
+                    </p>
+                  )}
+                </section>
+              </div>
             </article>
           </>
         )}
@@ -2915,7 +3249,6 @@ const handleAudioEnded = () => {
       <SiteFooter
         logo={logo}
         onNavigate={navigate}
-        language={language}
         t={t}
       />
       <ScrollProgressButton />
@@ -3044,15 +3377,17 @@ function LiveDateStrip() {
   const now = useLiveNow();
   const indianDate = new Intl.DateTimeFormat("en-IN", {
     weekday: "short",
-    day: "numeric",
+    day: "numeric", 
     month: "short",
     year: "numeric",
+    timeZone: "Asia/Kolkata",
   }).format(now);
-  const islamicDate = new Intl.DateTimeFormat("en-IN", {
+  const islamicDate = new Intl.DateTimeFormat("en-IN-u-ca-islamic-umalqura", {
     calendar: "islamic-umalqura",
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: "Asia/Kolkata",
   }).format(now);
 
   return (
@@ -3089,16 +3424,19 @@ function LanguageSelector({ language, onChange, t }) {
 function HomePrayerOverview({
   nightPrayerTimes,
   language,
+  nextPrayer,
+  onPrayerClick,
   onLanguageChange,
   sunTimes,
   sunTimesError,
   t,
 }) {
   const now = useLiveNow();
-  const locale = language === "en" ? "en-IN" : language;
+  const locale = language === "en" ? "en-IN-u-ca-islamic-umalqura" : language;
   const currentTimeFormatter = new Intl.DateTimeFormat(locale, {
     hour: "numeric",
     minute: "2-digit",
+    timeZone: "Asia/Kolkata",
   });
   const currentTimeParts = currentTimeFormatter.formatToParts(now);
   const nightTimes = nightPrayerTimes.map((prayer) => ({
@@ -3107,12 +3445,19 @@ function HomePrayerOverview({
   }));
   const times = [
     { title: t("sunrise"), time: sunTimes.sunrise, icon: "🌅" },
+    { title: t("zawal"), time: sunTimes.zawal, icon: "☀️" },
     { title: t("sunset"), time: sunTimes.sunset, icon: "🌇" },
     ...nightTimes.map((prayer) => ({
       title: prayer.title,
       time: prayer.time,
       icon: prayer.icon,
     })),
+    {
+      title: `${t("nextPrayer")}: ${nextPrayer.name}`,
+      time: nextPrayer.azan,
+      icon: nextPrayer.icon,
+      isNextPrayer: true,
+    },
   ];
 
   return (
@@ -3121,13 +3466,13 @@ function HomePrayerOverview({
       style={{ "--prayer-overview-image": `url("${photos.sunrise}")` }}
       aria-label="Current time and daily prayer times"
     >
-      <LanguageSelector
+      {/* <LanguageSelector
         language={language}
         onChange={onLanguageChange}
         t={t}
-      />
+      /> */}
       <div className="prayer-overview-current">
-        <span className="eyebrow">📍Naugarh</span>
+        <span className="eyebrow">📍Lucknow</span>
         <time dateTime={now.toISOString()}>
           {currentTimeParts.map((part, index) =>
             part.type === "dayPeriod" ? (
@@ -3139,10 +3484,28 @@ function HomePrayerOverview({
             ),
           )}
         </time>
+        <p className="home-tag">Islam24 – Your Daily Companion for Authentic Islamic Knowledge, Guidance and Inspiration.</p>
       </div>
       <div className="prayer-overview-times">
         {times.map((item) => (
-          <div className="prayer-overview-time" key={item.title}>
+          item.isNextPrayer ? (
+            <button
+              aria-label={`${t("nextPrayer")}: ${nextPrayer.name} at ${nextPrayer.azan}`}
+              className="prayer-overview-time prayer-overview-next-time"
+              key={item.title}
+              onClick={onPrayerClick}
+              type="button"
+            >
+              <div>
+                <span aria-hidden="true">{item.icon}</span>
+              </div>
+              <div>
+                <small>{item.title}</small>
+                <strong>{item.time}</strong>
+              </div>
+            </button>
+          ) : (
+            <div className="prayer-overview-time" key={item.title}>
             <div>
               <span aria-hidden="true">{item.icon}</span>
             </div>
@@ -3150,7 +3513,8 @@ function HomePrayerOverview({
               <small>{item.title}</small>
               <strong>{item.time}</strong>
             </div>
-          </div>
+            </div>
+          )
         ))}
       </div>
       {sunTimesError && (
@@ -3162,14 +3526,24 @@ function HomePrayerOverview({
   );
 }
 
-function FeedbackSection({ t }) {
+function FeedbackSection({ t, onSeeAll, showAll = false }) {
+  const feedbackItems = showAll
+    ? communityFeedbacks
+    : communityFeedbacks.slice(0, 4);
+
   return (
-    <section className="feedback-section panel">
-      <div className="feedback-heading">
-        <span className="eyebrow">{t("feedbackTitle")}</span>
+    <section className="feedback-section">
+      <div className="section-heading">
+        <h2>{t("feedbackTitle")}</h2>
+        {!showAll && (
+          <button type="button" onClick={onSeeAll}>
+            {t("seeAll")}
+          </button>
+        )}
       </div>
+
       <div className="feedback-testimonials" aria-label="Reader feedback">
-        {communityFeedbacks.map((item) => (
+        {feedbackItems.map((item) => (
           <article className="feedback-testimonial" key={item.name}>
             <p>“{item.quote}”</p>
             <div className="feedback-reviewer">
@@ -3185,18 +3559,12 @@ function FeedbackSection({ t }) {
           </article>
         ))}
       </div>
+
     </section>
   );
 }
 
 function SiteFooter({ logo, onNavigate, t }) {
-  const primaryLinks = [
-    ["home", "Home"],
-    ["quran", "Quran"],
-    ["hadiths", "Hadith"],
-    ["prayer", "Prayer times"],
-    ["posts", "Articles"],
-  ];
   const secondaryLinks = [
     ["about", "aboutUs"],
     ["help", "help"],
@@ -3205,6 +3573,7 @@ function SiteFooter({ logo, onNavigate, t }) {
   ];
 
   return (
+
     <footer className="site-footer">
       <div className="site-footer-content">
         <button
@@ -3215,20 +3584,6 @@ function SiteFooter({ logo, onNavigate, t }) {
         >
           <img src={logo} alt="Islam24" />
         </button>
-        <nav className="site-footer-links" aria-label="Main footer links">
-          {primaryLinks.map(([page, label]) => (
-            <a
-              href={pagePaths[page]}
-              key={page}
-              onClick={(event) => {
-                event.preventDefault();
-                onNavigate(page);
-              }}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
         <nav className="site-footer-legal" aria-label="Legal and help links">
           {secondaryLinks.map(([page, key]) => (
             <a
@@ -3243,17 +3598,13 @@ function SiteFooter({ logo, onNavigate, t }) {
             </a>
           ))}
         </nav>
-        <div className="site-footer-socials" aria-hidden="true">
-          <span>f</span>
-          <span>𝕏</span>
-          <span>◎</span>
-          <span>▶</span>
-        </div>
+        <SocialMediaLinks className="site-footer-socials" />
       </div>
       <div className="site-footer-copyright">
         Copyright © {new Date().getFullYear()} Islam24. {t("copyright")}
       </div>
     </footer>
+
   );
 }
 
@@ -3282,6 +3633,7 @@ function ScrollProgressButton() {
   }, []);
 
   const circumference = 2 * Math.PI * 28;
+
   return (
     <button
       className="scroll-progress-button"
@@ -3320,19 +3672,27 @@ function ScrollProgressButton() {
 
 function PrayerHighlight({ prayer, onClick, t }) {
   return (
-    <button className="prayer-highlight" onClick={onClick}>
-      <span className="prayer-highlight-main">
-        <small>{t("upNext")}</small>
-        <strong>{prayer.name}</strong>
-      </span>
-      <span>
-        <small>{t("azan")}</small>
-        <strong>{prayer.azan}</strong>
-      </span>
-      <span>
-        <small>{t("jamaah")}</small>
-        <strong>{prayer.jamaah}</strong>
-      </span>
+    <button
+      className="prayer-highlight"
+      aria-label={`${t("nextPrayer")}: ${prayer.name} at ${prayer.azan}`}
+      onClick={onClick}
+      style={{ "--card-image": `url("${photos.sunrise}")` }}
+    >
+      {prayers.map((prayerTime) => {
+        const isUpcoming = prayerTime.name === prayer.name;
+
+        return (
+          <span
+            key={prayerTime.name}
+            className={isUpcoming ? "is-upcoming" : undefined}
+            aria-current={isUpcoming ? "true" : undefined}
+            title={isUpcoming ? t("upNext") : undefined}
+          >
+            <small>{prayerTime.name}</small>
+            <strong>{formatTime(getAzanMinutes(prayerTime))}</strong>
+          </span>
+        );
+      })}
     </button>
   );
 }
@@ -3389,9 +3749,6 @@ function PillarsPage({ page, showHero, items }) {
               {String(index + 1).padStart(2, "0")}
             </span>
             <strong>{item.title}</strong>
-            <span className="chevron" aria-hidden="true">
-              ›
-            </span>
           </button>
         ))}
       </div>
@@ -3424,8 +3781,10 @@ function PillarsPage({ page, showHero, items }) {
 function DuaDhikrPage({ showHero }) {
   const [selectedTab, setSelectedTab] = useState("dua");
   const tabs = [
-    { id: "dua", label: "Dua" },
-    { id: "dhikr", label: "Dhikr" },
+    { id: "dua", label: "Dua", icon: "dua" },
+    { id: "dhikr", label: "Dhikr", icon: "dhikr" },
+    { id: "benefits", label: "Benefits", icon: "benefits" },
+    // { id: "dua-imp", label: "Dua Imp" },
   ];
 
   return (
@@ -3444,7 +3803,8 @@ function DuaDhikrPage({ showHero }) {
             tabIndex={selectedTab === tab.id ? 0 : -1}
             type="button"
           >
-            {tab.label}
+            <DuaDhikrTabIcon name={tab.icon} />
+            <span>{tab.label}</span>
           </button>
         ))}
       </div>
@@ -3460,18 +3820,63 @@ function DuaDhikrPage({ showHero }) {
             <span className="dua-dhikr-number" aria-label={`Item ${index + 1}`}>
               {String(index + 1).padStart(2, "0")}
             </span>
+            {/* {selectedTab === "benefits" && (
+              <span className="dua-dhikr-benefit-icon" aria-hidden="true">
+                <DuaDhikrTabIcon name="benefits" />
+              </span>
+            )} */}
             <h2>{item.title}</h2>
-            <p className="dua-dhikr-arabic" dir="rtl" lang="ar">
-              {item.arabic}
-            </p>
+            {item.arabic && (
+              <p className="dua-dhikr-arabic" dir="rtl" lang="ar">
+                {item.arabic}
+              </p>
+            )}
             <p className="dua-dhikr-english" lang="en">
               {item.english}
             </p>
+            {item.hinglish && (
+              <p className="dua-dhikr-hinglish" lang="hi-Latn">
+                <strong>Hinglish:</strong> {item.hinglish}
+              </p>
+            )}
             <small className="dua-dhikr-reference">{item.reference}</small>
           </article>
         ))}
       </section>
     </>
+  );
+}
+
+function DuaDhikrTabIcon({ name }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="dua-dhikr-tab-icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {name === "dua" && (
+        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />
+      )}
+      {name === "dhikr" && (
+        <>
+          <path d="M20 7h-5V2" />
+          <path d="M20 7a8.5 8.5 0 0 0-14.5-2L4 7" />
+          <path d="M4 17h5v5" />
+          <path d="M4 17a8.5 8.5 0 0 0 14.5 2L20 17" />
+        </>
+      )}
+      {name === "benefits" && (
+        <>
+          <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z" />
+          <path d="m19 14 1.1 2.9L23 18l-2.9 1.1L19 22l-1.1-2.9L15 18l2.9-1.1L19 14Z" />
+        </>
+      )}
+    </svg>
   );
 }
 
@@ -3531,14 +3936,23 @@ function HadithPage({
           </button>
         ))}
       </div>
+      <section
+        className="hadith-compiler panel"
+        aria-labelledby="hadith-compiler-name"
+      >
+        <h2 id="hadith-compiler-name">{book.compiler}</h2>
+        <p>{book.biography}</p>
+      </section>
       <section className="hadith-post-grid" aria-label={`${book.name} hadiths`}>
         {pageHadiths.map((hadith, index) => (
           <article className="panel hadith-post-card" key={`${book.id}-${hadith.number}`}>
-            <span className="hadith-serial">Hadith {pageStart + index + 1}</span>
+            <span className="hadith-serial">
+              Hadith {String(pageStart + index + 1).padStart(2, "0")}
+            </span>
             <p className="hadith-summary">{hadith.summary}</p>
             <p className="hadith-reference">
               <strong>Reference:</strong> {book.label} {hadith.number},{" "}
-              <strong>Status:</strong> {hadith.status}
+              <strong> &nbsp; &nbsp; Status:</strong> {hadith.status}
             </p>
           </article>
         ))}
@@ -3876,15 +4290,15 @@ function WallpaperPage({ showHero }) {
   );
 }
 
-function DailyHadith({ t }) {
+function DailyHadith({ t, hadith }) {
   return (
     <article
       className="daily-card hadith-card"
-      style={{ "--card-image": `url("${photos.mosque}")` }}
+      style={{ "--card-image": `url("${photos.sunrise}")` }}
     >
       <span className="eyebrow">{t("hadithOfTheDay")}</span>
-      <p>“Make things easy and do not make them difficult.”</p>
-      <small>Sahih al-Bukhari 69 · Sahih Muslim 1734</small>
+      <p>“{hadith.text}”</p>
+      <small>{hadith.reference}</small>
     </article>
   );
 }
@@ -4064,8 +4478,11 @@ function NameList({ title, names }) {
     <section className="list-section">
       <h2>{title}</h2>
       <div className="names-grid">
-        {names.map(([name, meaning]) => (
+        {names.map(([name, meaning], index) => (
           <article className="name-card" key={name}>
+            <span className="name-index">
+              {String(index + 1).padStart(2, "0")}
+            </span>
             <h3>{name}</h3>
             <p>{meaning}</p>
           </article>

@@ -523,7 +523,7 @@ export const prophetProfiles = {
 export const battleSections = [
   {
     title: "During the Prophet’s lifetime",
-    events: ["Badr", "Uhud", "Khandaq", "Khaybar", "Mu’tah", "Hunayn", "Tabuk"],
+    events: ["Badr", "Uhud", "Khandaq", "Khaybar", "Mu’tah", "Hunayn", "Tabuk", "Fateh Makkah", ],
   },
   {
     title: "During the Rashidun Caliphate",
@@ -913,7 +913,7 @@ export const allahNames = [
   ["As-Salam", "The Source of Peace"],
   ["Al-Mu’min", "The Giver of Faith and Security"],
   ["Al-Muhaymin", "The Guardian"],
-  ["Al-Aziz", "The Almighty"],
+  ["Al-Aziz", "The Almighty, The Most Powerful"],
   ["Al-Jabbar", "The Compeller"],
   ["Al-Mutakabbir", "The Supreme"],
   ["Al-Khaliq", "The Creator"],
@@ -1124,73 +1124,6 @@ export const bookTitles = [
   },
 ];
 
-export const mosqueImages = [
-  {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Supplicating_Pilgrim_at_Masjid_Al_Haram._Mecca%2C_Saudi_Arabia.jpg/960px-Supplicating_Pilgrim_at_Masjid_Al_Haram._Mecca%2C_Saudi_Arabia.jpg",
-    credit: "Ali Mansuri",
-    license: "CC BY-SA 2.5",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5/",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Supplicating_Pilgrim_at_Masjid_Al_Haram._Mecca,_Saudi_Arabia.jpg",
-  },
-  {
-    url: "https://upload.wikimedia.org/wikipedia/commons/7/73/Al-Masjid_AL-Nabawi_Door.jpg",
-    credit: "Bilal Al-Duwaik",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Al-Masjid_AL-Nabawi_Door.jpg",
-  },
-  {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Inside_the_mosque_-_Al-Aqsa.jpg/960px-Inside_the_mosque_-_Al-Aqsa.jpg",
-    credit: "Mutaz Tawfiq Ghbaria",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Inside_the_mosque_-_Al-Aqsa.jpg",
-  },
-  {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Great_Mosque_of_Kairouan_%28Okba_Mosque%29%2C_the_main_dome_3.jpg/960px-Great_Mosque_of_Kairouan_%28Okba_Mosque%29%2C_the_main_dome_3.jpg",
-    credit: "Issam Barhoumi",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Great_Mosque_of_Kairouan_(Okba_Mosque),_the_main_dome_3.jpg",
-  },
-  {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Mosque_of_Ibn_Tulun%2C_Cairo%2C_Egypt9.jpg/960px-Mosque_of_Ibn_Tulun%2C_Cairo%2C_Egypt9.jpg",
-    credit: "Diego Delso",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Mosque_of_Ibn_Tulun,_Cairo,_Egypt9.jpg",
-  },
-  {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Al-Azhar_Mosque_%288590203917%29.jpg/960px-Al-Azhar_Mosque_%288590203917%29.jpg",
-    credit: "David Stanley",
-    license: "CC BY 2.0",
-    licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Al-Azhar_Mosque_(8590203917).jpg",
-  },
-  {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Al_Sultan_Hassan_Mosque.jpg/960px-Al_Sultan_Hassan_Mosque.jpg",
-    credit: "Basssant Meligy",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Al_Sultan_Hassan_Mosque.jpg",
-  },
-  {
-    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Abdullah_fr%C3%A8res_-_Sultan_Ahmet_camii%2C_Istanbul.jpg/960px-Abdullah_fr%C3%A8res_-_Sultan_Ahmet_camii%2C_Istanbul.jpg",
-    credit: "Abdullah frères",
-    license: "Public domain",
-    licenseUrl: "https://commons.wikimedia.org/wiki/Commons:Licensing",
-    source:
-      "https://commons.wikimedia.org/wiki/File:Abdullah_fr%C3%A8res_-_Sultan_Ahmet_camii,_Istanbul.jpg",
-  },
-];
-
 export const mosques = [
   {
     name: "Masjid al-Haram",
@@ -1200,6 +1133,12 @@ export const mosques = [
       "Expanded over many centuries; the present complex includes modern expansions",
     detail:
       "The Grand Mosque surrounds the Ka’bah, the direction of prayer for Muslims and the central site of Hajj and Umrah.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edited_Great_Mosque_of_Mecca1_5-2019-ccsa4.0_%28cropped%29.jpg/960px-Edited_Great_Mosque_of_Mecca1_5-2019-ccsa4.0_%28cropped%29.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Edited_Great_Mosque_of_Mecca1_5-2019-ccsa4.0_(cropped).jpg",
+    credit: "Saudipics.com",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     name: "Al-Masjid an-Nabawi",
@@ -1208,6 +1147,12 @@ export const mosques = [
     period: "Founded in 622 CE; expanded many times",
     detail:
       "The Prophet’s Mosque was established by Prophet Muhammad ﷺ after the migration to Madinah and remains one of Islam’s most significant mosques.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg/960px-Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Masjid_Nabawi_The_Prophet%27s_Mosque,_Madina.jpg",
+    credit: "Muhammad Mahdi Karim",
+    license: "GFDL 1.2",
+    licenseUrl: "https://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
   },
   {
     name: "Al-Aqsa Mosque",
@@ -1217,14 +1162,12 @@ export const mosques = [
       "Early Islamic origins; the complex has been rebuilt and restored over time",
     detail:
       "Al-Aqsa stands within Al-Haram ash-Sharif and is associated with the Prophet’s Night Journey.",
-  },
-  {
-    name: "Dome of the Rock",
-    city: "Jerusalem",
-    country: "Palestine",
-    period: "Completed in 691–692 CE",
-    detail:
-      "An early Islamic shrine on the Haram ash-Sharif, renowned for its octagonal plan and decorated dome.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Jerusalem-2013-Temple_Mount-Al-Aqsa_Mosque_%28NE_exposure%29.jpg/960px-Jerusalem-2013-Temple_Mount-Al-Aqsa_Mosque_%28NE_exposure%29.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Jerusalem-2013-Temple_Mount-Al-Aqsa_Mosque_(NE_exposure).jpg",
+    credit: "Godot13",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     name: "Great Mosque of Damascus",
@@ -1233,14 +1176,11 @@ export const mosques = [
     period: "Built in the early 8th century CE",
     detail:
       "Also called the Umayyad Mosque, it is one of the oldest monumental mosques and is known for its courtyard and mosaics.",
-  },
-  {
-    name: "Great Mosque of Kairouan",
-    city: "Kairouan",
-    country: "Tunisia",
-    period: "Founded in 670 CE; rebuilt in the 9th century",
-    detail:
-      "A major historic mosque in North Africa, noted for its large courtyard, prayer hall, and square minaret.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Umayyad_Mosque%2C_Damascus.jpg/960px-Umayyad_Mosque%2C_Damascus.jpg",
+    source: "https://commons.wikimedia.org/wiki/File:Umayyad_Mosque,_Damascus.jpg",
+    credit: "Bernard Gagnon",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
   },
   {
     name: "Mosque of Ibn Tulun",
@@ -1249,30 +1189,26 @@ export const mosques = [
     period: "Completed in 879 CE",
     detail:
       "One of Cairo’s oldest surviving mosques, recognized for its broad courtyard and distinctive spiral minaret.",
-  },
-  {
-    name: "Al-Azhar Mosque",
-    city: "Cairo",
-    country: "Egypt",
-    period: "Founded in 970 CE",
-    detail:
-      "A historic mosque and centre of Islamic learning whose architecture reflects additions from several periods.",
-  },
-  {
-    name: "Sultan Hassan Mosque",
-    city: "Cairo",
-    country: "Egypt",
-    period: "Built between 1356 and 1363 CE",
-    detail:
-      "A Mamluk-era complex known for its monumental entrance and four-madhhab teaching spaces.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Kairo_Ibn_Tulun_Moschee_BW_4.jpg/960px-Kairo_Ibn_Tulun_Moschee_BW_4.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Kairo_Ibn_Tulun_Moschee_BW_4.jpg",
+    credit: "Berthold Werner",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
   },
   {
     name: "Sheikh Zayed Grand Mosque",
     city: "Abu Dhabi",
-    country: "United Arab Emirates",
+    country: "UAE",
     period: "Opened in 2007",
     detail:
       "A modern congregational mosque featuring white stone, extensive courtyards, and large domes.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Sheikh_Zayed_Grand_Mosque_in_Abu_Dhabi_-_panoramio.jpg/960px-Sheikh_Zayed_Grand_Mosque_in_Abu_Dhabi_-_panoramio.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Sheikh_Zayed_Grand_Mosque_in_Abu_Dhabi_-_panoramio.jpg",
+    credit: "Jaseem Hamza",
+    license: "CC BY 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
   },
   {
     name: "Sultan Qaboos Grand Mosque",
@@ -1281,22 +1217,12 @@ export const mosques = [
     period: "Opened in 2001",
     detail:
       "Oman’s principal mosque combines contemporary construction with traditional regional design elements.",
-  },
-  {
-    name: "Sultan Ahmed Mosque",
-    city: "Istanbul",
-    country: "Türkiye",
-    period: "Completed in 1616 CE",
-    detail:
-      "Often called the Blue Mosque, it is known for its domes, six minarets, and İznik tilework.",
-  },
-  {
-    name: "Süleymaniye Mosque",
-    city: "Istanbul",
-    country: "Türkiye",
-    period: "Completed in 1557 CE",
-    detail:
-      "An Ottoman imperial mosque designed by the architect Mimar Sinan, with a prominent position above the Golden Horn.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Sultan_Qaboos_Grand_Mosque_%281%29.jpg/960px-Sultan_Qaboos_Grand_Mosque_%281%29.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Sultan_Qaboos_Grand_Mosque_(1).jpg",
+    credit: "Mostafameraji",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     name: "Hagia Sophia Grand Mosque",
@@ -1306,47 +1232,12 @@ export const mosques = [
       "Originally completed in 537 CE; used as a mosque in multiple periods",
     detail:
       "A landmark building whose long history includes use as a church, mosque, museum, and mosque again.",
-  },
-  {
-    name: "Great Mosque of Córdoba",
-    city: "Córdoba",
-    country: "Spain",
-    period: "Mosque construction began in 785 CE",
-    detail:
-      "The historic mosque-cathedral is celebrated for its columned prayer hall and layered architectural history.",
-  },
-  {
-    name: "Great Mosque of Xi’an",
-    city: "Xi’an",
-    country: "China",
-    period:
-      "Traditionally dated to 742 CE; its present structures are from later periods",
-    detail:
-      "A historic Chinese mosque whose courtyards and buildings blend Islamic function with local architectural forms.",
-  },
-  {
-    name: "Baiturrahman Grand Mosque",
-    city: "Banda Aceh",
-    country: "Indonesia",
-    period: "Built in the 19th century; rebuilt and expanded afterward",
-    detail:
-      "A landmark mosque in Aceh known for its dark domes and white walls, and for serving the community through major events.",
-  },
-  {
-    name: "Istiqlal Mosque",
-    city: "Jakarta",
-    country: "Indonesia",
-    period: "Opened in 1978",
-    detail:
-      "Indonesia’s national mosque, built to represent independence and accommodate large congregations.",
-  },
-  {
-    name: "Faisal Mosque",
-    city: "Islamabad",
-    country: "Pakistan",
-    period: "Completed in 1986",
-    detail:
-      "A contemporary mosque at the foot of the Margalla Hills, designed with a tent-inspired roof and no traditional dome.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/960px-Hagia_Sophia_%28228968325%29.jpeg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg",
+    credit: "Adli Wahid",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
   },
   {
     name: "Badshahi Mosque",
@@ -1355,14 +1246,12 @@ export const mosques = [
     period: "Completed in 1673 CE",
     detail:
       "A Mughal-era congregational mosque known for its red sandstone exterior and expansive courtyard.",
-  },
-  {
-    name: "Wazir Khan Mosque",
-    city: "Lahore",
-    country: "Pakistan",
-    period: "Completed in 1641 CE",
-    detail:
-      "A 17th-century mosque celebrated for its colourful tilework, frescoes, and place within Lahore’s historic walled city.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Badshahi_Mosque_front_picture.jpg/960px-Badshahi_Mosque_front_picture.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_front_picture.jpg",
+    credit: "Romero Maia",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     name: "Shah Jahan Mosque",
@@ -1371,6 +1260,12 @@ export const mosques = [
     period: "Built in the 17th century",
     detail:
       "Known for its brickwork, geometric patterns, and acoustic design, this mosque dates to the Mughal period.",
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/e7/Shah_jahan_mosque_-Thatta_1_%28asad_aman%29.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Shah_jahan_mosque_-Thatta_1_(asad_aman).jpg",
+    credit: "Amanasad83",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     name: "Jama Masjid",
@@ -1379,6 +1274,12 @@ export const mosques = [
     period: "Completed in 1656 CE",
     detail:
       "A major Mughal congregational mosque with a large courtyard, three gateways, and prominent minarets.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Jama_Masjid_-_In_the_Noon.jpg/960px-Jama_Masjid_-_In_the_Noon.jpg",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Jama_Masjid_-_In_the_Noon.jpg",
+    credit: "Bikashrd",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
   {
     name: "Makkah Masjid",
@@ -1387,19 +1288,14 @@ export const mosques = [
     period: "Construction began in the late 17th century",
     detail:
       "One of Hyderabad’s historic mosques, built with granite and situated near the Charminar.",
+    url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Mecca_Masjid_Hyderabad.JPG/960px-Mecca_Masjid_Hyderabad.JPG",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Mecca_Masjid_Hyderabad.JPG",
+    credit: "Suraj Garg",
+    license: "CC BY-SA 3.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
   },
-  {
-    name: "Putra Mosque",
-    city: "Putrajaya",
-    country: "Malaysia",
-    period: "Completed in 1999",
-    detail:
-      "A modern mosque beside Putrajaya Lake, distinguished by its rose-tinted granite and prominent dome.",
-  },
-].map((mosque, index) => ({
-  ...mosque,
-  ...mosqueImages[index % mosqueImages.length],
-}));
+];
 
 export const boysNames = [
   ["Aariz", "Respectable; intelligent"],
@@ -1508,33 +1404,109 @@ export const girlsNames = [
 ];
 
 export const hadithBooks = [
-  { id: "bukhari", label: "Sahih Bukhari", name: "Sahih al-Bukhari", icon: "📕" },
-  { id: "muslim", label: "Sahih Muslim", name: "Sahih Muslim", icon: "📗" },
-  { id: "abudawud", label: "Abu Dawud", name: "Sunan Abi Dawud", icon: "📘" },
-  { id: "tirmidhi", label: "Jami Tirmidhi", name: "Jami at-Tirmidhi", icon: "📙" },
-  { id: "nasai", label: "An-Nasa'i", name: "Sunan an-Nasa'i", icon: "📔" },
-  { id: "ibnmajah", label: "Ibn e Majah", name: "Sunan Ibn Majah", icon: "📒" },
+  {
+    id: "bukhari",
+    label: "Sahih Bukhari",
+    name: "Sahih al-Bukhari",
+    icon: "📕",
+    compiler: "Imam Muhammad ibn Isma'il al-Bukhari",
+    biography:
+      "A ninth-century hadith scholar born in Bukhara. He travelled widely to study narrations and compiled Sahih al-Bukhari, a collection regarded as one of the most authoritative in Sunni Islam.",
+  },
+  {
+    id: "muslim",
+    label: "Sahih Muslim",
+    name: "Sahih Muslim",
+    icon: "📗",
+    compiler: "Imam Muslim ibn al-Hajjaj",
+    biography:
+      "A leading hadith scholar from Nishapur in the ninth century and a student of several prominent scholars of his era. His Sahih Muslim is one of the two collections known as the Sahihayn, alongside Sahih al-Bukhari.",
+  },
+  {
+    id: "abudawud",
+    label: "Abu Dawud",
+    name: "Sunan Abi Dawud",
+    icon: "📘",
+    compiler: "Imam Abu Dawud Sulayman ibn al-Ash'ath",
+    biography:
+      "A ninth-century hadith scholar from Sijistan who travelled to study and transmit hadith. His Sunan Abi Dawud is especially known for narrations relevant to Islamic legal practice.",
+  },
+  {
+    id: "tirmidhi",
+    label: "Jami Tirmidhi",
+    name: "Jami at-Tirmidhi",
+    icon: "📙",
+    compiler: "Imam Muhammad ibn Isa at-Tirmidhi",
+    biography:
+      "A ninth-century hadith scholar from Tirmidh and a student of Imam al-Bukhari. His Jami includes narrations, comments on their grading, and notes on how scholars understood them.",
+  },
+  {
+    id: "nasai",
+    label: "An-Nasa'i",
+    name: "Sunan an-Nasa'i",
+    icon: "📔",
+    compiler: "Imam Ahmad ibn Shu'ayb an-Nasa'i",
+    biography:
+      "A ninth-century hadith scholar born in Nasa, in present-day Turkmenistan. His Sunan al-Sughra, also called al-Mujtaba, is widely included among the six major Sunni hadith collections.",
+  },
+  {
+    id: "ibnmajah",
+    label: "Ibn e Majah",
+    name: "Sunan Ibn Majah",
+    icon: "📒",
+    compiler: "Imam Muhammad ibn Yazid Ibn Majah",
+    biography:
+      "A ninth-century hadith scholar from Qazvin who travelled to study hadith. His Sunan is commonly counted as the sixth collection in the six-book Sunni canon; individual narrations have differing grades.",
+  },
 ];
 
 export const communityFeedbacks = [
   {
     quote:
       " The prayer times and daily reminders make it easy to keep my routine organized. ",
-    name: "- Salman Ahmad",
+    name: "- Salman",
+    rating: 5,
   },
   {
     quote:
       " I appreciate having Quran, hadith, and learning resources together in one place. ",
-    name: "- Khalid Arshad",
+    name: "- Khalid",
+    rating: 5,
   },
   {
     quote:
       " The simple layout helps me find what I need without distractions. ",
-    name: "- Hamza Khan",
+    name: "- Hamza",
+    rating: 5,
   },
   {
     quote: "A useful companion for learning a little more every day. ",
-    name: "- Arshad Waseem",
+    name: "- Arshad",
+    rating: 5,
+  },
+  {
+    quote:
+      "The clear layout makes it easy to find a useful reminder whenever I need one.",
+    name: "- Hira",
+    rating: 5,
+  },
+  {
+    quote:
+      "I like having Quran, prayer information, and learning resources together.",
+    name: "- Farooq",
+    rating: 5,
+  },
+  {
+    quote:
+      "The daily reminders help me make time for reflection and remembrance.",
+    name: "- Mariami",
+    rating: 5,
+  },
+  {
+    quote:
+      "A thoughtful resource that is simple to use on my phone and computer.",
+    name: "- Zain",
+    rating: 5,
   },
 ];
 
