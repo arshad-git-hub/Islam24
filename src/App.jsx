@@ -692,9 +692,7 @@ const prayers = [
 
 const sunTimesLocation = {
   latitude: 26.8467,
-  latitude: 27.2993674,
   longitude: 80.9462,
-  longitude: 83.0847162,
 };
 
 function getSunTimeMinutes(value) {
