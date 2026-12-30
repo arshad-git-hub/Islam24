@@ -2159,7 +2159,7 @@ useEffect(() => {
 }, [menuOpen]);
 
 const showHero = (page, title) => {
-  const [eyebrow, defaultTitle, image] = pageInfo[page] || [];
+  const [defaultTitle, image] = pageInfo[page] || [];
   return (
 
     // HEADER
@@ -3397,25 +3397,6 @@ function LiveDateStrip() {
         {islamicDate}
       </time>
     </div>
-  );
-}
-
-function LanguageSelector({ language, onChange, t }) {
-  return (
-    <label className="language-control">
-      <span className="sr-only">{t("language")}</span>
-      <select
-        value={language}
-        onChange={(event) => onChange(event.target.value)}
-        aria-label={t("language")}
-      >
-        {languageOptions.map(([code, label]) => (
-          <option key={code} value={code}>
-            {label}
-          </option>
-        ))}
-      </select>
-    </label>
   );
 }
 
